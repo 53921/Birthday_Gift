@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e8edf3, #f7f9fc);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 15px 35px;
+  font-size: 22px;
+  border: none;
+  border-radius: 30px;
+  background: #6c7ae0;
+  color: white;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background: #5563c1;
+}
+
+.small-text {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+}
+
+h1 {
+  font-size: 42px;
+  color: #333;
+}
+
+.message {
+  font-size: 32px;
+  color: #444;
+}
+
+.warning {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #b00020;
+}
+
+.back-btn {
+  margin-top: 25px;
+  background: #999;
+}
+
+.heart, .kiss {
+  position: absolute;
+  top: -30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="welcomePage">
+  <button onclick="openMenu()">WELCOME</button>
+  <div class="small-text">Press welcome button</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="menuPage" class="hidden">
+  <button onclick="showLove('Begum')">Begum</button>
+  <button onclick="showLove('Jan')">Jan</button>
+  <button onclick="showLove('Sweetheart')">Sweetheart</button>
+  <button onclick="showBirthday()">Goshay</button>
+</div>
+
+<!-- MESSAGE PAGE -->
+<div id="messagePage" class="hidden">
+  <div class="message" id="mainMessage"></div>
+  <div class="warning" id="warningText"></div>
+  <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<script>
+let timer;
+
+function openMenu() {
+  document.getElementById("welcomePage").classList.add("hidden");
+  document.getElementById("menuPage").classList.remove("hidden");
+}
+
+function showLove(name) {
+  showMessage("I Love You " + name, "❤️", false);
+}
+
+function showBirthday() {
+  showMessage("HAPPY BIRTHDAY GOSHAY 🎉", "💋", true);
+}
+
+function showMessage(text, emoji, isGift) {
+  clearTimeout(timer);
+  document.getElementById("menuPage").classList.add("hidden");
+  document.getElementById("messagePage").classList.remove("hidden");
+  document.getElementById("mainMessage").innerText = text;
+  document.getElementById("warningText").innerText = "";
+
+  for (let i = 0; i < 30; i++) {
+    let el = document.createElement("div");
+    el.className = emoji === "💋" ? "kiss" : "heart";
+    el.innerHTML = emoji;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(el);
+  }
+
+  timer = setTimeout(() => {
+    document.getElementById("warningText").innerText =
+      isGift ? "YES YOU GOT IT 🎁" : "Birthday gift is not here";
+  }, 10000);
+}
+
+function goBack() {
+  clearTimeout(timer);
+  document.getElementById("messagePage").classList.add("hidden");
+  document.getElementById("menuPage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
